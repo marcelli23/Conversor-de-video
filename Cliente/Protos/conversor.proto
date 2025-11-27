@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+option csharp_namespace = "Servidor";
+
+package conversor;
+
+service ConversorVideo {
+  rpc ConverterParaGif (stream ArquivoChunk) returns (stream ArquivoChunk);
+}
+
+message ArquivoChunk {
+  bytes conteudo = 1;
+  string nome_arquivo = 2;
+}
